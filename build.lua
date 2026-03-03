@@ -11,7 +11,7 @@
 
 module              = "beamertheme-westlake"
 version             = "v0.1B"
-date                = "2026-03-06"
+date                = "2026-03-04"
 maintainer          = "Mingyu Xia"
 uploader            = "Mingyu Xia"
 maintainid          = "myhsia"
@@ -49,7 +49,7 @@ uploadconfig  = {
   support           = repository .. "/issues",
   repository        = repository,
   development       = "https://github.com/" .. maintainid,
-  update            = false
+  update            = true
 }
 function update_tag(file, content, tagname, tagdate)
   tagname = version
