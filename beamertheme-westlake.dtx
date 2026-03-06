@@ -41,10 +41,10 @@
 [![Actions Status](https://github.com/myhsia/beamertheme-westlake/actions/workflows/main.yaml/badge.svg?branch=main)](https://github.com/myhsia/beamertheme-westlake/actions)
 [![GitHub Repo stars](https://img.shields.io/github/stars/myhsia/beamertheme-westlake)](https://github.com/myhsia/beamertheme-westlake)
 
-The `Westlake` Beamer Theme
+The `westlake` Beamer Theme
 ===========================
 
-The `Westlake` Beamer theme is inspired by West Lake, a famous freshwater lake
+The `westlake` Beamer theme is inspired by West Lake, a famous freshwater lake
 in Hangzhou, China, and also inspired by Westlake University.
 
 Overview
@@ -130,7 +130,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %
 % \author{Mingyu Xia\thanks{\mail{xiamingyu@westlake.edu.cn}}}
 % \makeatletter
-% \date{Released 2026-03-06\quad \texttt{v0.1B}}
+% \date{Released 2026-03-06\quad \texttt{v0.2A}}
 % \makeatother
 % \maketitle
 %
@@ -168,7 +168,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
 % Declare the package information.
 %    \begin{macrocode}
 \def \westlake@date    {2026-03-06}
-\def \westlake@version {v0.1B}
+\def \westlake@version {v0.2A}
 \ProvidesPackage{beamerthemewestlake}%
   [\westlake@date\ \westlake@version Westlake beamer theme]
 %    \end{macrocode}
@@ -188,7 +188,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
 \DeclareOptionBeamer{basebg}    {\gdef \westlake@basebg     {#1}}
 \DeclareOptionBeamer{basebg.op} {\gdef \westlake@basebg@op  {#1}}
 \ExecuteOptionsBeamer{themeRGB = {0, 70, 134},
-                      logobg.op = .1, mainbg.op = .16, basebg.op = .4}
+                      logobg.op = .1, mainbg.op = .16, basebg.op = .8}
 \ProcessOptionsBeamer
 %    \end{macrocode}
 % Configure the theme color and the inner theme.
