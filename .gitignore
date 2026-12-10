@@ -5,3 +5,6 @@
 *.tar.gz
 *.zip
 *.curlopt
+
+# Downloaded changelog extractor
+scripts/docext-extract-changes.lua

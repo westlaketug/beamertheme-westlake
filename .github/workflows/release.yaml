@@ -2,8 +2,8 @@ name: Publish New Release
 
 on:
   push:
-    paths:
-      - "announcement.md"
+    tags:
+      - "20*"
   workflow_dispatch:
 
 jobs:
@@ -18,6 +18,18 @@ jobs:
         uses: zauguin/install-texlive@v4
         with:
           package_file: .github/tl_packages
+      - name: Fetch the changelog extractor
+        run: bash scripts/get-extract-changes.sh
+      - name: CHANGELOG.md must be up to date
+        run: |
+          l3build changelog
+          git add -N -- CHANGELOG.md
+          if git diff --exit-code -- CHANGELOG.md; then
+            echo "CHANGELOG.md agrees with the \\changes entries"
+          else
+            echo "::error::CHANGELOG.md is stale: run l3build changelog and commit the result."
+            exit 1
+          fi
       - name: tag
         run: |
           l3build tag
@@ -42,7 +54,8 @@ jobs:
           echo "MODULE=$MODULE" >> $GITHUB_ENV
           echo "VERSION=$VERSION" >> $GITHUB_ENV
           echo "DATE=$DATE" >> $GITHUB_ENV
-          perl -0777 -ne 'print $1 if /announcement\s*=\s*\[\[(.*?)\]\]/s' build.lua > ANNOUNCEMENT
+      - name: Compose the release notes
+        run: l3build release-notes > release-notes.md
       - name: Create date tag
         run: |
           TAG_NAME="${{ env.DATE }}"
@@ -64,6 +77,6 @@ jobs:
           tag_name: ${{ env.TAG_NAME }}
           name: ${{ env.RLS_NAME }}
           files: ${{ env.ZIP_NAME }}
-          body_path: ANNOUNCEMENT
+          body_path: release-notes.md
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
