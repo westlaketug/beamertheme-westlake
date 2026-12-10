@@ -63,6 +63,9 @@ ragged2e
 cite
 libertine
 microtype
+### Required by the demos
+mwe
+###
 ### Required by `pdfpages`
 pdflscape
 ###
