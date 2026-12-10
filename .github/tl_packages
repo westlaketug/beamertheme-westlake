@@ -43,6 +43,10 @@ beamerposter
 ### Required by the poster layout of `beamertheme-westlake`
 beamertheme-tcolorbox
 caption
+### Required by `beamerposter`
+fp
+type1cm
+xkeyval
 ###
 ### Supplies the artwork of the demos
 westlakethesis
