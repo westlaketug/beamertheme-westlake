@@ -44,6 +44,9 @@ beamerposter
 beamertheme-tcolorbox
 caption
 ###
+### Supplies the artwork of the demos
+westlakethesis
+###
 ### Required by `geometry`
 epstopdf-pkg
 ifoddpage

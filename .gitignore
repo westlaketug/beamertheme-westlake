@@ -1,7 +1,6 @@
 .DS_Store
 /build/
 /*.pdf
-!/media/*.pdf
 *.tar.gz
 *.zip
 *.curlopt
@@ -11,6 +10,7 @@
 *.snm
 *.synctex.gz
 *.toc
+*.vrb
 
 # Downloaded changelog extractor
 scripts/docext-extract-changes.lua

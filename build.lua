@@ -25,7 +25,6 @@ description         = "The `westlake` Beamer Theme is inspired by West Lake, a f
 
 ctanzip             = module
 cleanfiles          = {"*.log", "*.pdf", "*.zip", "*.curlopt"}
-docsuppdirs         = {"media"}
 excludefiles        = {"*~"}
 typesetdemofiles    = {module .. "-demo.tex", module .. "-poster-demo.tex"}
 textfiles           = {"README.md", "LICENSE", "*.lua"}
@@ -67,9 +66,6 @@ end
 
 function docinit_hook()
   cp(ctanreadme, unpackdir, currentdir)
-  for _,glob in pairs(docsuppdirs) do
-    run(currentdir, "cp -r " .. glob .. " " .. typesetdir)
-  end
   return 0
 end
 function tex(file,dir,cmd)
