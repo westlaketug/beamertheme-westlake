@@ -9,7 +9,7 @@
 
 module              = "beamertheme-westlake"
 version             = "v0.2B"
-date                = "2026-11-20"
+date                = "2026-12-10"
 maintainer          = "Mingyu Xia"
 uploader            = "Mingyu Xia"
 maintainid          = "myhsia"
@@ -88,7 +88,7 @@ end
       Changelog: Regenerated from the dtx `\changes` entries
 --]==========================================]--
 
-changelog_repo = "Westlake-TUG/beamertheme-westlake"
+changelog_repo = "westlaketug/beamertheme-westlake"
 
 -- The release tags of this theme are dates, while a changelog heading names the
 -- version.  The map keeps the heading `beamertheme-westlake-vX` and points its
@@ -97,7 +97,7 @@ local changelog_tags = {
   ["v0.1A"] = "2026-03-02",
   ["v0.1B"] = "2026-03-04",
   ["v0.2A"] = "2026-03-06",
-  ["v0.2B"] = "2026-11-20",
+  ["v0.2B"] = "2026-12-10",
 }
 
 local extract_changes
