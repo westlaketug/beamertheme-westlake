@@ -188,6 +188,12 @@ The Current Maintainer of this work is **Mingyu Xia**.
 % The affiliation is the standard \cs{institute} of \cls{beamer}, and
 % \file{\jobname-poster-demo.tex} shows the complete layout.
 %
+% The theme has to be loaded \emph{before} \pkg{beamerposter}: the outer theme
+% sets the text margins of a presentation, and the size of the poster has to be
+% fixed after it.  In the other order the poster keeps the margins of a slide.
+% For the same reason a class loads the theme with the class, and the document
+% loads \pkg{beamerposter} afterwards.
+%
 % The \texttt{themeRGB} triple is written with the brace immediately after the
 % \texttt{=}: the option list of a package is split at the commas, so
 % |themeRGB= {r, g, b}| reaches the colour parser as a single number, whereas a

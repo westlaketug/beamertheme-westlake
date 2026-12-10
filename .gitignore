@@ -5,6 +5,12 @@
 *.tar.gz
 *.zip
 *.curlopt
+# LaTeX Auxiliary Files
+*.aux
+*.nav
+*.snm
+*.synctex.gz
+*.toc
 
 # Downloaded changelog extractor
 scripts/docext-extract-changes.lua

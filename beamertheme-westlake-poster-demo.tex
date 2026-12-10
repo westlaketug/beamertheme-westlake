@@ -1,23 +1,48 @@
 \documentclass{beamer}
 
+\graphicspath{{./media/}}
+\usepackage{siunitx}
+\providecommand \pkg {\textsf}
+\providecommand \cls {\textsf}
+\usepackage[mono = false]{libertine}
+\usetheme[poster,
+          leftlogo  = example-image-1x1.pdf,
+          rightlogo = westlake-badge-en.pdf]{westlake}
+
 \usepackage[size        = custom,
             width       = 90,
             height      = 120,
             orientation = portrait,
             scale       = 1.75]{beamerposter}
 \linespread{1.3}
-\usepackage{lipsum}
-\usepackage[mono = false]{libertine}
-\usetheme[poster,
-          themeRGB  ={200, 30, 40},
-          leftlogo  = example-image-1x1,
-          rightlogo = example-image-a]{westlake}
+
+\DeclareRobustCommand \meta[1]
+  {\itshape \ensuremath \langle #1\/\ensuremath \rangle \upshape}
+\ExplSyntaxOn
+\DeclareDocumentCommand \key { s m }
+  {
+    \IfBooleanTF {#1} { \textcolor{red}{\ttfamily \bfseries #2} }
+      {
+        \group_begin: \ttfamily
+        \seq_set_from_clist:Nn \l_tmpa_seq {#2}
+        \seq_set_map:NNn \l_tmpb_seq \l_tmpa_seq
+          { \exp_not:n { \textcolor{red}{\bfseries ##1} } }
+        \seq_use:Nn \l_tmpb_seq { ,~ } \:=\:
+        \group_end:
+      }
+  }
+\ExplSyntaxOff
+\DeclareCommandCopy \val \meta
 
 \title [The Westlake Poster Theme]
        {The Westlake Poster Theme\\ A Generic Layout for Any University}
-\author[An Author]{An Author}
-\institute{A Department, A University, Somewhere}
-\date  [A Conference]{The First Conference (Somewhere)}
+\author[Mingyu Xia]{Mingyu Xia \texttt{<%
+  \href{mailto:xiamingyu@westlake.edu.cn}{xiamingyu@westlake.edu.cn}>}}
+\institute{Department of Physics, School of Science, Westlake University,
+           Hangzhou, P.R. China}
+\makeatletter
+\date[Released \westlake@date]{\texttt{Released \westlake@date}}
+\makeatother
 
 \begin{document}
 
@@ -30,25 +55,31 @@
   \begin{column}{.485\linewidth}
 
     \begin{block}{Introduction}
+      This is the Westlake Beamer Theme.
+      Different from the basic \cls{beamer} class,
+      this theme provides
       \begin{itemize}
-        \item \lipsum[1][1-3]
-        \item \lipsum[1][4-6]
+        \item Decorations at the bottom of the homepage;
+        \item Progress bar with percentage at the north east corner of
+        every slide and section pages;
+        \item Interfaces for modifying the logo, backgrounds, etc.
       \end{itemize}
     \end{block}
 
     \vfill
-    \begin{block}{A Figure}
+    \begin{exampleblock}{A freshwater lake}
       \centering
       \includegraphics[width = \linewidth]{example-image-b}
-      \captionof{figure}{\lipsum[2][1]}
-    \end{block}
+      \captionof{figure}{West Lake (placeholder image).}
+      \vspace{.5ex}
 
-    \vfill
-    \begin{exampleblock}{A Method}
-      \begin{itemize}
-        \item \lipsum[3][1-3]
-      \end{itemize}
-      \[ a^2 + b^2 = c^2 \]
+      \raggedright
+      West Lake, also known as Xihu and by other names,
+      is a freshwater lake in Hangzhou, China.
+      Situated to the west of Hangzhou's former walled city,
+      the lake has a surface area of \qty{6.39}{\km^2} (\qty{2.47}{mi^2}),\cite{1}
+      stretching \qty{3.2}\km (\qty{2.0}{mi}) from north to south
+      and \qty{2.8}\km (\qty{1.7}{mi}) from east to west.\cite{2}
     \end{exampleblock}
 
   \end{column}
@@ -57,28 +88,50 @@
 
   \begin{column}{.485\linewidth}
 
-    \begin{block}{Results}
+    \begin{block}{User Interface}
+      To load this package, under the \pkg{beamer} class, write the line\par
+      \begin{quote}
+        \texttt{\textbackslash usetheme[\meta{keys}]\{westlake\}}
+      \end{quote}\par
+      where the supported keys are
       \begin{itemize}
-        \item \lipsum[4][1-4]
-        \item \lipsum[4][5-7]
+        \item \key{themeRGB}\val{num, num, num} to config the RGB values
+        (each between $0$ and $255$) of the theme color
+        (Default: "{0, 70, 134}").  Written with the brace immediately after
+        the \texttt{=}, so that the commas are not taken for option
+        separators.
+        \item \key{lbadge, rbadge, logobg, mainbg, basebg}\val{file} to config
+        the graphic files for
+        \begin{itemize}
+          \item logo: appears at the right side of every slide,
+          \item lbadge/rbadge: appears at the north west/east corner of
+          homepage and section pages,
+          \item main background: appears on homepage and section pages, and
+          \item base background: appears on other pages, respectively.
+        \end{itemize}
+        \item \key{logobg.op, mainbg.op, basebg.op}\val{fp num} to config the
+        opacity of the corresponding graphic
+        (Default: "0.1", "0.16", "0.8").
+        \item \key{poster} to switch to the poster layout, whose title page
+        takes \key{leftlogo, rightlogo}\val{file}; see the attached
+        \texttt{beamertheme-westlake-poster-demo.pdf}.
       \end{itemize}
     \end{block}
 
     \vfill
-    \begin{alertblock}{Conclusions}
-      \begin{itemize}
-        \item \lipsum[5][1-3]
-        \item \lipsum[5][4-6]
-      \end{itemize}
-    \end{alertblock}
+    \begin{block}{A private research university}
+      Westlake University is a private research university in
+      Hangzhou, Zhejiang, China.
+    \end{block}
 
     \vfill
     \begin{exampleblock}{References}
       \begin{thebibliography}{9}
-        \bibitem{1} A. Author, \emph{A Placeholder Title},
-          \textit{J. Examples} \textbf{1} (2026) 1--2.
-        \bibitem{2} B. Author, \emph{Another Placeholder},
-          \textit{J. Examples} \textbf{2} (2026) 3--4.
+        \bibitem{1}
+        Zhejiang Provincial Bureau of Surveying and Mapping. 2010-09-30.
+        \bibitem{2}
+        Overview of the West Lake. Hangzhou Chronicles.
+        Zhonghua Book Company. 1995.
       \end{thebibliography}
     \end{exampleblock}
 
