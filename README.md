@@ -15,11 +15,21 @@ Overview
 
 To load this theme under the `beamer` class, write the lines
 
-    \usetheme[logobg.op = <file>, logobg = <file>, lbadge   = <file>,
-              mainbg.op = <file>, mainbg = <file>, rbadge   = <file>,
-              basebg.op = <file>, basebg = <file>, themeRGB = <RGB>]{westlake}
+    \usetheme[themeRGB={0, 70, 134},
+              logobg = <file>, logobg.op = <fp>, lbadge = <file>,
+              mainbg = <file>, mainbg.op = <fp>, rbadge = <file>,
+              basebg = <file>, basebg.op = <fp>]{westlake}
 
-to set the theme color and graphics.
+to set the theme color and graphics, and add the `poster` key
+
+    \usetheme[poster, themeRGB={0, 70, 134},
+              leftlogo = <file>, rightlogo = <file>]{westlake}
+
+on top of `beamerposter` to get the poster layout, with the two logos of its
+title page.  A logo that is not given gives its space to the title.  Write the
+`themeRGB` triple with the brace immediately after the `=`, without a space:
+a space there lets the option list be split at the commas of the triple, while
+a space before the `=` is harmless and keeps the values aligned.
 
 See `beamertheme-westlake.pdf` for more. Happy TeXing!
 
