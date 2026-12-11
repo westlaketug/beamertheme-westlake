@@ -1,3 +1,7 @@
+## [beamertheme-westlake-v0.2C](https://github.com/westlaketug/beamertheme-westlake/releases/tag/2026-12-11)
+
+- Keep the space between the poster blocks at its `\linespread{1.0}` value: a larger leading inflated the `\baselineskip` that separates two blocks, while the tightening before each block stayed fixed.
+
 ## [beamertheme-westlake-v0.2B](https://github.com/westlaketug/beamertheme-westlake/releases/tag/2026-12-10)
 
 - Refresh the university and Westlake logo and badge images.

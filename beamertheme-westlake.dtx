@@ -147,6 +147,10 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %   its \file{resources/} directory.}
 % \changes{v0.2B}{2026/12/10}{Document the RGB range of \texttt{themeRGB} and
 %   the value type of the \texttt{*.op} keys, and add a generic poster demo.}
+% \changes{v0.2C}{2026/12/11}{Keep the space between the poster blocks at its
+%   \cs{linespread}"{1.0}" value: a larger leading inflated the
+%   \cs{baselineskip} that separates two blocks, while the tightening before
+%   each block stayed fixed.}
 % \begin{documentation}
 %
 % \title{The \pkg{Westlake} Beamer Theme\thanks{\parbox[t]{.8\linewidth}{^^A
@@ -156,7 +160,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %
 % \author{Mingyu Xia\thanks{\mail{xiamingyu@westlake.edu.cn}}}
 % \makeatletter
-% \date{Released 2026-12-10\quad \texttt{v0.2B}}
+% \date{Released 2026-12-11\quad \texttt{v0.2C}}
 % \makeatother
 % \maketitle
 %
@@ -201,6 +205,11 @@ The Current Maintainer of this work is **Mingyu Xia**.
 % the artwork shipped by the \pkg{westlakethesis} bundle, which owns it: the
 % theme itself carries no image.
 %
+% A \cs{linespread} set for the body text leaves the space between the blocks
+% at its \cs{linespread}"{1.0}" value: the extra leading is compensated again
+% before each block, so a poster set at |\linespread{1.3}| keeps the tighter
+% stack of |\linespread{1.0}|.
+%
 % The theme has to be loaded \emph{before} \pkg{beamerposter}: the outer theme
 % sets the text margins of a presentation, and the size of the poster has to be
 % fixed after it.  In the other order the poster keeps the margins of a slide.
@@ -222,8 +231,8 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %    \end{macrocode}
 % Declare the package information.
 %    \begin{macrocode}
-\def \westlake@date    {2026-12-10}
-\def \westlake@version {v0.2B}
+\def \westlake@date    {2026-12-11}
+\def \westlake@version {v0.2C}
 \ProvidesPackage{beamerthemewestlake}%
   [\westlake@date\ \westlake@version Westlake beamer theme]
 %    \end{macrocode}
@@ -492,11 +501,18 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %    \end{macrocode}
 % The blocks of the theme are translucent; on a poster the \pkg{tcolorbox}
 % inner theme sets the shape, and the vertical space is tightened instead.
+% The tightening is measured at \cs{linespread}"{1.0}": the outer
+% \cs{baselineskip} also separates two blocks, so a larger \cs{linespread}
+% widens that gap.  The difference between the selected leading and its
+% design value \cs{f@baselineskip} is subtracted again before every block,
+% leaving the gap of the one-line spacing.
 %    \begin{macrocode}
 \ifwestlake@poster
-  \addtobeamertemplate{block         begin}{\vspace{-30pt}}{}
-  \addtobeamertemplate{block alerted begin}{\vspace{-30pt}}{}
-  \addtobeamertemplate{block example begin}{\vspace{-30pt}}{}
+  \def \westlake@block@vspace
+    {\vspace{\dimeval{\f@baselineskip-\baselineskip-30pt}}}
+  \addtobeamertemplate{block         begin}{\westlake@block@vspace}{}
+  \addtobeamertemplate{block alerted begin}{\westlake@block@vspace}{}
+  \addtobeamertemplate{block example begin}{\westlake@block@vspace}{}
 \else
   \addtobeamertemplate{block begin}
     {\pgfsetfillopacity{.8}}{\pgfsetfillopacity{1}}
