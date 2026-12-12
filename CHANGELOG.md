@@ -1,3 +1,8 @@
+## [beamertheme-westlake-v0.2D](https://github.com/westlaketug/beamertheme-westlake/releases/tag/2026-12-12)
+
+- Take the theme color as the six hexadecimal digits of the HTML notation: the `themeHTML` option replaces `themeRGB` and defaults to the Exploration Blue `00498F` of the university, and the new `accentHTML` option defines its Knowledge Orange `F18B1C` as `westlakeaccent` for the document's own highlighting.
+- Point the repository links at the westlaketug organisation, which maintains the package; the `maintainid` of the CTAN upload is unchanged.
+
 ## [beamertheme-westlake-v0.2C](https://github.com/westlaketug/beamertheme-westlake/releases/tag/2026-12-11)
 
 - Keep the space between the poster blocks at its `\linespread{1.0}` value: a larger leading inflated the `\baselineskip` that separates two blocks, while the tightening before each block stayed fixed.

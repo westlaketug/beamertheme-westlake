@@ -1,8 +1,8 @@
 [![CTAN Version](https://img.shields.io/ctan/v/beamertheme-westlake)](https://ctan.org/pkg/beamertheme-westlake)
-[![GitHub Release](https://img.shields.io/github/v/release/myhsia/beamertheme-westlake)](https://github.com/myhsia/beamertheme-westlake/releases/latest)
-[![GitHub Last Commit](https://img.shields.io/github/last-commit/myhsia/beamertheme-westlake)](https://github.com/myhsia/beamertheme-westlake/commits)
-[![Actions Status](https://github.com/myhsia/beamertheme-westlake/actions/workflows/main.yaml/badge.svg?branch=main)](https://github.com/myhsia/beamertheme-westlake/actions)
-[![GitHub Repo stars](https://img.shields.io/github/stars/myhsia/beamertheme-westlake)](https://github.com/myhsia/beamertheme-westlake)
+[![GitHub Release](https://img.shields.io/github/v/release/westlaketug/beamertheme-westlake)](https://github.com/westlaketug/beamertheme-westlake/releases/latest)
+[![GitHub Last Commit](https://img.shields.io/github/last-commit/westlaketug/beamertheme-westlake)](https://github.com/westlaketug/beamertheme-westlake/commits)
+[![Actions Status](https://github.com/westlaketug/beamertheme-westlake/actions/workflows/main.yaml/badge.svg?branch=main)](https://github.com/westlaketug/beamertheme-westlake/actions)
+[![GitHub Repo stars](https://img.shields.io/github/stars/westlaketug/beamertheme-westlake)](https://github.com/westlaketug/beamertheme-westlake)
 
 The `westlake` Beamer Theme
 ===========================
@@ -15,21 +15,23 @@ Overview
 
 To load this theme under the `beamer` class, write the lines
 
-    \usetheme[themeRGB={0, 70, 134},
+    \usetheme[themeHTML = 00498F,
               logobg = <file>, logobg.op = <fp>, lbadge = <file>,
               mainbg = <file>, mainbg.op = <fp>, rbadge = <file>,
               basebg = <file>, basebg.op = <fp>]{westlake}
 
 to set the theme color and graphics, and add the `poster` key
 
-    \usetheme[poster, themeRGB={0, 70, 134},
+    \usetheme[poster, themeHTML = 00498F,
               leftlogo = <file>, rightlogo = <file>]{westlake}
 
 on top of `beamerposter` to get the poster layout, with the two logos of its
-title page.  A logo that is not given gives its space to the title.  Write the
-`themeRGB` triple with the brace immediately after the `=`, without a space:
-a space there lets the option list be split at the commas of the triple, while
-a space before the `=` is harmless and keeps the values aligned.
+title page.  A logo that is not given gives its space to the title.  The color
+is written as the six hexadecimal digits of the HTML notation, and the default
+is the Exploration Blue of the university visual identity, so the theme draws
+everything with `structure`.  The `accentHTML` key defines the Knowledge Orange
+as `westlakeaccent` for the document's own highlighting; the theme itself does
+not use it.
 
 See `beamertheme-westlake.pdf` for more. Happy TeXing!
 
@@ -37,7 +39,7 @@ Issues
 ------
 
 The issue tracker for `beamertheme-westlake` is currently located
-[on GitHub](https://github.com/myhsia/beamertheme-westlake/issues).
+[on GitHub](https://github.com/westlaketug/beamertheme-westlake/issues).
 
 Build status
 ------------
@@ -46,7 +48,7 @@ This project uses [GitHub Actions](https://github.com/features/actions)
 as a hosted continuous integration service. For each commit, the build status
 is tested using the current release of TeX Live.
 
-_Current build status:_ ![build status](https://github.com/myhsia/beamertheme-westlake/actions/workflows/main.yaml/badge.svg?branch=main)
+_Current build status:_ ![build status](https://github.com/westlaketug/beamertheme-westlake/actions/workflows/main.yaml/badge.svg?branch=main)
 
 Copyright and License
 ---------------------

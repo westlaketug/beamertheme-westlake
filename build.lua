@@ -8,13 +8,13 @@
 --]==========================================]--
 
 module              = "beamertheme-westlake"
-version             = "v0.2C"
-date                = "2026-12-11"
+version             = "v0.2D"
+date                = "2026-12-12"
 maintainer          = "Mingyu Xia"
 uploader            = "Mingyu Xia"
 maintainid          = "myhsia"
 email               = "myhsia@outlook.com"
-repository          = "https://github.com/" .. maintainid .. "/" .. module
+repository          = "https://github.com/westlaketug/" .. module
 summary             = "A beamer theme inspired by West Lake and Westlake University."
 description         = "The `westlake` Beamer Theme is inspired by West Lake, a famous freshwater lake in Hangzhou, China, and also inspired by Westlake University"
 
@@ -99,6 +99,7 @@ local changelog_tags = {
   ["v0.2A"] = "2026-03-06",
   ["v0.2B"] = "2026-12-10",
   ["v0.2C"] = "2026-12-11",
+  ["v0.2D"] = "2026-12-12",
 }
 
 local extract_changes
