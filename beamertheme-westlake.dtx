@@ -345,8 +345,16 @@ The Current Maintainer of this work is **Mingyu Xia**.
       \begin{minipage}[c]{.06\textwidth}
         \setlength \fboxsep   \z@
         \setlength \fboxrule{2\p@}
-        \fcolorbox{structure}{white}
-          {\includegraphics[height = 2.5\baselineskip]{\westlake@leftlogo}}
+%    \end{macrocode}
+%
+% The framed badge is wider than the slot that carries it, so the badge goes
+% in a zero-width box: the slot is left as it is, and the badge keeps its
+% size, its left edge and its vertical centre, without an overfull hbox.
+%
+%    \begin{macrocode}
+        \makebox[0pt][l]{%
+          \fcolorbox{structure}{white}
+            {\includegraphics[height = 2.5\baselineskip]{\westlake@leftlogo}}}%
       \end{minipage}\hfill
     \fi
     \begin{minipage}[c]{\westlake@postertitlewidth}
