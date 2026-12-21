@@ -231,6 +231,12 @@ The Current Maintainer of this work is **Mingyu Xia**.
 % For the same reason a class loads the theme with the class, and the document
 % loads \pkg{beamerposter} afterwards.
 %
+% The three levels of an \env{itemize} are indented by |1.25em| of the body font
+% in both layouts.  \pkg{beamerposter} would widen them on a poster, so the
+% theme sets \cs{leftmargini}--\cs{leftmarginiii} and the matching
+% \cs{labelwidth} again at the start of the document, when the poster font is
+% already selected; the label keeps its \cs{labelsep} before the text.
+%
 % The two colors are written as the six hexadecimal digits of the HTML
 % notation, so |themeHTML = 00498F| is one value without a comma: the option
 % list of a package is split at the commas, and a value that carries none
@@ -302,6 +308,20 @@ The Current Maintainer of this work is **Mingyu Xia**.
 \else
   \useinnertheme{rounded}
 \fi
+%    \end{macrocode}
+% Keep the three levels of an \env{itemize} at |1em| of the body font in both
+% layouts: \pkg{beamerposter} would widen them on a poster, and it is loaded
+% after the theme, so the lengths are set again at the start of the document,
+% where the poster font is already in place.  \cs{labelwidth} follows
+% \cs{leftmargini}, so the label stays at the left edge of the body text.
+%    \begin{macrocode}
+\def \westlake@listmargins {
+  \setlength \leftmargini  {1.25em}
+  \setlength \leftmarginii {1.25em}
+  \setlength \leftmarginiii{1.25em}
+  \setlength \labelwidth   {\dimexpr\leftmargini-\labelsep\relax}
+}
+\AtBeginDocument{\westlake@listmargins}
 %    \end{macrocode}
 % Load the \pkg{tikz} package with the \pkg{fadings} library.
 %    \begin{macrocode}
