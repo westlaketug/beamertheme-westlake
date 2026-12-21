@@ -39,6 +39,7 @@ name the files as `westlakethesis` names them.
 | text, titles, links, blocks, palette | `structure` (from `westlake`) | `themeHTML`, default `00498F` |
 | headline progress bar, section-page rule | `structure!60` / `structure!20` | tints of the structure colour |
 | percentage on the bar / beside it | `white` / `structure` | on the tint and on paper |
+| poster footline title | `title in head/foot` foreground, with its `\insertshorttitle` hyperlink disabled | `white` on `structure!60` |
 | `\alert` and alerted blocks | `alerted text` | Beamer's red |
 | `westlakeaccent` | defined only | `accentHTML`, default `F18B1C`, for the document's own use |
 
@@ -60,6 +61,10 @@ because the percentage label lost its contrast against it.
   repository, and never assume the working copy next door is what gets used.
 - **`README.md` comes from the dtx.**  The `<readme>` block is the source; `l3build unpack` writes the
   file and the tracked copy is synced from `build/unpacked/`.
+- **The poster footline title stays in its box foreground.**  Beamer wraps
+  `\insertshorttitle` in `\hyperlinkpresentationend`; the poster's coloured links would paint it
+  `structure` blue on the tinted title box, so the footline disables that internal hyperlink
+  locally.
 - **Changelog tags.**  `changelog_tags` in `build.lua` maps each version to its date tag, because the
   release workflow tags by date while a changelog heading names a version.
 

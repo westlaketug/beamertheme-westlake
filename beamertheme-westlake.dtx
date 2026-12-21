@@ -584,8 +584,13 @@ The Current Maintainer of this work is **Mingyu Xia**.
 \setbeamercolor*{palette tertiary}
   {use = structure, fg = white, bg = structure.fg!90!white}
 \ifwestlake@poster
-% The footline of the poster is a strip of three boxes, one for each of the
-% short author, title and date.
+% The footline of the poster is a strip of three boxes, one for
+% each of the short author, title and date.  The short title is
+% wrapped in a hyperlink by \pkg{beamer}, and the poster colours
+% its links with |structure|, which would put blue
+% \cs{insertshorttitle} on the tinted title box.  The hyperlink is
+% disabled inside the box, so the title keeps the foreground colour
+% of |title in head/foot|.
 %    \begin{macrocode}
   \setbeamertemplate{footline}
     {
@@ -597,7 +602,11 @@ The Current Maintainer of this work is **Mingyu Xia**.
       \end{beamercolorbox}%
       \begin{beamercolorbox}[ht = 4.5ex, wd = \dimeval{\paperwidth/3},
                              dp = 2.25ex, center]{title in head/foot}%
-        \usebeamerfont{title in head/foot}\footnotesize \insertshorttitle
+        \usebeamerfont{title in head/foot}\footnotesize
+        \begingroup
+          \let \hyperlinkpresentationend \@firstofone
+          \insertshorttitle
+        \endgroup
       \end{beamercolorbox}%
         \begin{beamercolorbox}[ht = 4.5ex, wd = \dimeval{\paperwidth/3},
                                dp = 2.25ex, center]{date in head/foot}%

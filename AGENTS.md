@@ -50,6 +50,11 @@ downloaded changelog extractor.
   (default `F18B1C`, Knowledge Orange) only defines `westlakeaccent` for the author's own
   highlighting — the progress bar, the section rule and the background shapes are all tints of
   `structure`, and the percentage on the bar is white on `structure!60`.
+- **The poster footline title is a hyperlink.**  `\insertshorttitle` goes through beamer's
+  `\hyperlinkpresentationend`, and the poster's `colorlinks, allcolors = structure` would paint it
+  `structure` blue on the `structure!60` title box.  The footline locally disables that internal
+  hyperlink so `title in head/foot`'s white foreground survives; keep the override if the footline
+  is changed.
 - **The repository is not the CTAN identity.**  The package lives at
   `westlaketug/beamertheme-westlake`, which is also `build.lua`'s `repository` and the readme block's
   badge and issue links, while `maintainid = "myhsia"` is the account the CTAN upload authenticates
