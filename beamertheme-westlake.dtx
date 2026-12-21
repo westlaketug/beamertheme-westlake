@@ -157,15 +157,22 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %   \cs{linespread}"{1.0}" value: a larger leading inflated the
 %   \cs{baselineskip} that separates two blocks, while the tightening before
 %   each block stayed fixed.}
-% \changes{v0.2D}{2026/12/12}{Take the theme color as the six hexadecimal digits
+% \changes{v0.2C}{2026/12/12}{Take the theme color as the six hexadecimal digits
 %   of the HTML notation: the \texttt{themeHTML} option replaces
 %   \texttt{themeRGB} and defaults to the Exploration Blue \texttt{00498F} of
 %   the university, and the new \texttt{accentHTML} option defines its
 %   Knowledge Orange \texttt{F18B1C} as \texttt{westlakeaccent} for the
 %   document's own highlighting.}
-% \changes{v0.2D}{2026/12/12}{Point the repository links at the westlaketug
+% \changes{v0.2C}{2026/12/12}{Point the repository links at the westlaketug
 %   organisation, which maintains the package; the \texttt{maintainid} of the
 %   CTAN upload is unchanged.}
+% \changes{v0.2C}{2026/12/22}{Unify the accent tints and block surfaces on the
+%   five documented tint levels, so every block uses the same opacity-free
+%   palette.}
+% \changes{v0.2C}{2026/12/22}{Indent the itemize levels by one em and keep the
+%   framed badge inside its slot on the poster.}
+% \changes{v0.2C}{2026/12/22}{Keep the poster footline title white when it is a
+%   hyperlink.}
 % \begin{documentation}
 %
 % \title{The \pkg{Westlake} Beamer Theme\thanks{\parbox[t]{.8\linewidth}{^^A
@@ -175,7 +182,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %
 % \author{Mingyu Xia\thanks{\mail{xiamingyu@westlake.edu.cn}}}
 % \makeatletter
-% \date{Released 2026-12-12\quad \texttt{v0.2D}}
+% \date{Released 2026-12-22\quad \texttt{v0.2C}}
 % \makeatother
 % \maketitle
 %
@@ -272,8 +279,8 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %    \end{macrocode}
 % Declare the package information.
 %    \begin{macrocode}
-\def \westlake@date    {2026-12-12}
-\def \westlake@version {v0.2D}
+\def \westlake@date    {2026-12-22}
+\def \westlake@version {v0.2C}
 \ProvidesPackage{beamerthemewestlake}%
   [\westlake@date\ \westlake@version Westlake beamer theme]
 %    \end{macrocode}
