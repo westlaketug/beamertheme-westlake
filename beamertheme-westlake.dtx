@@ -53,6 +53,8 @@ Overview
 To load this theme under the `beamer` class, write the lines
 
     \usetheme[themeHTML = 00498F,
+              tint.light  = 10, tint.title  = 20,
+              tint.medium = 50, tint.strong = 90,
               logobg = <file>, logobg.op = <fp>, lbadge = <file>,
               mainbg = <file>, mainbg.op = <fp>, rbadge = <file>,
               basebg = <file>, basebg.op = <fp>]{westlake}
@@ -66,7 +68,9 @@ on top of `beamerposter` to get the poster layout, with the two logos of its
 title page.  A logo that is not given gives its space to the title.  The color
 is written as the six hexadecimal digits of the HTML notation, and the default
 is the Exploration Blue of the university visual identity, so the theme draws
-everything with `structure`.  The `accentHTML` key defines the Knowledge Orange
+everything with `structure`.  The four `tint.*` keys set the levels of that
+colour (10, 20, 50 and 90 percent); block bodies, block titles, the footline,
+rules and bars use them.  The `accentHTML` key defines the Knowledge Orange
 as `westlakeaccent` for the document's own highlighting; the theme itself does
 not use it.
 
@@ -237,6 +241,20 @@ The Current Maintainer of this work is **Mingyu Xia**.
 % \cs{labelwidth} again at the start of the document, when the poster font is
 % already selected; the label keeps its \cs{labelsep} before the text.
 %
+% The colours and contrast.  Every accent-tinted surface uses one of four
+% levels of |structure|, configured by |tint.light| (default 10),
+% |tint.title| (20), |tint.medium| (50) and |tint.strong| (90); each mixes
+% that percentage of the accent with the white paper.  The block bodies use
+% the 10\% light level with black body text, and the block titles use the
+% 20\% title level with the native structure, alerted or example foreground
+% colour.  The section rule runs from the 20\% track to the 90\% active
+% level, and the progress bar uses 50\% with a white percentage label.  The
+% footline moves from 20\% with black text through 50\% with white text to
+% 90\% with white text; the title-page shapes use the 50\% and 90\% levels.
+% The |logobg.op|, |mainbg.op| and |basebg.op| keys are separate: they set
+% the opacity of decorative artwork, in the same decimal family (0.1, 0.2
+% and 0.4), not of an accent tint.
+%
 % The two colors are written as the six hexadecimal digits of the HTML
 % notation, so |themeHTML = 00498F| is one value without a comma: the option
 % list of a package is split at the commas, and a value that carries none
@@ -292,14 +310,24 @@ The Current Maintainer of this work is **Mingyu Xia**.
 \DeclareOptionBeamer{mainbg.op}  {\gdef \westlake@mainbg@op  {#1}}
 \DeclareOptionBeamer{basebg}     {\gdef \westlake@basebg     {#1}}
 \DeclareOptionBeamer{basebg.op}  {\gdef \westlake@basebg@op  {#1}}
+\DeclareOptionBeamer{tint.light} {\gdef \westlake@tint@light {#1}}
+\DeclareOptionBeamer{tint.title} {\gdef \westlake@tint@title {#1}}
+\DeclareOptionBeamer{tint.medium}{\gdef \westlake@tint@medium{#1}}
+\DeclareOptionBeamer{tint.strong}{\gdef \westlake@tint@strong{#1}}
 \ExecuteOptionsBeamer{themeHTML = 00498F, accentHTML = F18B1C,
-                      logobg.op = .1, mainbg.op = .2, basebg.op = .4}
+                      logobg.op = .1, mainbg.op = .2, basebg.op = .4,
+                      tint.light  = 10, tint.title  = 20,
+                      tint.medium = 50, tint.strong = 90}
 \ProcessOptionsBeamer
 %    \end{macrocode}
 % Configure the theme color and the inner theme.  The poster adds the
 % \pkg{tcolorbox} inner theme and colours the links.
 %    \begin{macrocode}
 \usecolortheme[named = westlake]{structure}
+\colorlet{westlake@light} {westlake!\westlake@tint@light!white}
+\colorlet{westlake@title} {westlake!\westlake@tint@title!white}
+\colorlet{westlake@medium}{westlake!\westlake@tint@medium!white}
+\colorlet{westlake@strong}{westlake!\westlake@tint@strong!white}
 \ifwestlake@poster
   \useinnertheme{rounded}
   \useinnertheme{tcolorbox}
@@ -428,14 +456,14 @@ The Current Maintainer of this work is **Mingyu Xia**.
     \usebeamerfont{title}\bfseries \color{structure}%
     \insertsectionhead \par
     \tikz{%
-      \draw [ultra thick, line cap = round, structure!20]
+      \draw [ultra thick, line cap = round, westlake@title]
         (0,0) --++ (2\linewidth/3,0);
       \ifnum \insertpagenumber>\presentationendpages
-        \filldraw [ultra thick, line cap = round, structure!60,
+        \filldraw [ultra thick, line cap = round, westlake@strong,
                    path fading = west]
           (0,0) --++ (2\linewidth/3,0);
       \else
-        \filldraw [ultra thick, line cap = round, structure!60,
+        \filldraw [ultra thick, line cap = round, westlake@strong,
                    path fading = west]
           (0,0) --++
           (\fpeval{\insertpagenumber/\presentationendpages * 2/3}\linewidth,0);
@@ -465,7 +493,10 @@ The Current Maintainer of this work is **Mingyu Xia**.
           {\includegraphics
             [width = \paperwidth, height = \paperwidth]{\westlake@mainbg}};
       \fi
-      \fill [structure!90]
+      \fill [westlake@medium]
+        (current page.south east) --++ (-.75\paperwidth, 0)
+        to[bend left = 6] ([yshift = 1.4cm]current page.south east) -- cycle;
+      \fill [westlake@strong]
         (current page.south west) --++ ({-pi/6*\paperwidth},.4)
         cos + ({(1/18+pi/12)*\paperwidth},+.4)
         sin + ({(1/18+pi/12)*\paperwidth},+.4)
@@ -473,9 +504,6 @@ The Current Maintainer of this work is **Mingyu Xia**.
         sin + ({(1/18+pi/12)*\paperwidth},-.4)
         cos + ({(1/18+pi/12)*\paperwidth},+.4) --
         (current page.south east) -- cycle;
-      \fill [structure!90, opacity = .5]
-        (current page.south east) --++ (-.75\paperwidth, 0)
-        to[bend left = 6] ([yshift = 1.4cm]current page.south east) -- cycle;
     \else
       \ifsection \ifcsname westlake@mainbg\endcsname
         \node [above, inner sep = 0pt, opacity = \westlake@mainbg@op]
@@ -531,25 +559,28 @@ The Current Maintainer of this work is **Mingyu Xia**.
 % Configure the blocks, including the colors.
 %    \begin{macrocode}
 \setbeamercolor{block title}
-  {use = structure,    fg = structure.fg,    bg = structure.fg!20!bg}
+  {use = structure, fg = structure.fg, bg = westlake@title}
 \setbeamercolor{block title alerted}
-  {use = alerted text, fg = alerted text.fg, bg = alerted text.fg!20!bg}
+  {use = alerted text, fg = alerted text.fg,
+   bg = alerted text.fg!\westlake@tint@title!bg}
 \setbeamercolor{block title example}
-  {use = example text, fg = example text.fg, bg = example text.fg!20!bg}
+  {use = example text, fg = example text.fg,
+   bg = example text.fg!\westlake@tint@title!bg}
 \setbeamercolor{block body}{%
-  use = block title, parent = normal text,
-  bg  = block title.bg!50!bg
+  parent = normal text,
+  bg  = westlake@light
 }
 \setbeamercolor{block body alerted}{%
-  use = block title alerted, parent = normal text,
-  bg  = block title alerted.bg!50!bg
+  parent = normal text,
+  bg  = alerted text.fg!\westlake@tint@light!bg
 }
 \setbeamercolor{block body example}{%
-  use = block title example, parent = normal text,
-  bg  = block title example.bg!50!bg
+  parent = normal text,
+  bg  = example text.fg!\westlake@tint@light!bg
 }
 %    \end{macrocode}
-% The blocks of the theme are translucent; on a poster the \pkg{tcolorbox}
+% The block surfaces are opaque, so the presentation and the poster show
+% the same colours in both layouts.  On a poster the \pkg{tcolorbox}
 % inner theme sets the shape, and the vertical space is tightened instead.
 % The tightening is measured at \cs{linespread}"{1.0}": the outer
 % \cs{baselineskip} also separates two blocks, so a larger \cs{linespread}
@@ -563,13 +594,6 @@ The Current Maintainer of this work is **Mingyu Xia**.
   \addtobeamertemplate{block         begin}{\westlake@block@vspace}{}
   \addtobeamertemplate{block alerted begin}{\westlake@block@vspace}{}
   \addtobeamertemplate{block example begin}{\westlake@block@vspace}{}
-\else
-  \addtobeamertemplate{block begin}
-    {\pgfsetfillopacity{.8}}{\pgfsetfillopacity{1}}
-  \addtobeamertemplate{block alerted begin}
-    {\pgfsetfillopacity{.8}}{\pgfsetfillopacity{1}}
-  \addtobeamertemplate{block example begin}
-    {\pgfsetfillopacity{.8}}{\pgfsetfillopacity{1}}
 \fi
 %    \end{macrocode}
 % Configure the footer, remove navigation buttons, and set the color series.
@@ -578,18 +602,18 @@ The Current Maintainer of this work is **Mingyu Xia**.
 \setbeamertemplate{navigation symbols}{}
 \setbeamercolor{title}{parent = author in head/foot}
 \setbeamercolor*{palette primary}
-  {use = structure, fg = black, bg = structure.fg!30!white}
+  {use = structure, fg = black, bg = westlake@title}
 \setbeamercolor*{palette secondary}
-  {use = structure, fg = white, bg = structure.fg!60!white}
+  {use = structure, fg = white, bg = westlake@medium}
 \setbeamercolor*{palette tertiary}
-  {use = structure, fg = white, bg = structure.fg!90!white}
+  {use = structure, fg = white, bg = westlake@strong}
 \ifwestlake@poster
 % The footline of the poster is a strip of three boxes, one for
 % each of the short author, title and date.  The short title is
 % wrapped in a hyperlink by \pkg{beamer}, and the poster colours
 % its links with |structure|, which would put blue
 % \cs{insertshorttitle} on the tinted title box.  The hyperlink is
-% disabled inside the box, so the title keeps the foreground colour
+% disabled inside the box, so the title keeps the black foreground colour
 % of |title in head/foot|.
 %    \begin{macrocode}
   \setbeamertemplate{footline}
@@ -630,21 +654,21 @@ The Current Maintainer of this work is **Mingyu Xia**.
 \addtobeamertemplate{headline}{}{%
   \tikz [remember picture, overlay]{%
     \ifnum \insertpagenumber>\presentationendpages
-      \filldraw [structure!60]
+      \filldraw [westlake@medium]
         (current page.north) --++ (0,-4ex) [rounded corners = 1ex] --++
         (.5\paperwidth, 0) [rounded corners = 0pt] --++ (4ex,4ex)
        node [left = 2ex, midway, white, font = \bfseries \small] {100\%} --
        cycle;
     \else
       \ifnum \inteval{2*\insertpagenumber}>\presentationendpages
-        \filldraw [structure!60]
+        \filldraw [westlake@medium]
           (current page.north) --++ (0,-4ex) [rounded corners = 1ex] --++
           (\fpeval{\insertpagenumber/\presentationendpages/2}\paperwidth,0)
           [rounded corners = 0pt] --++ (4ex,4ex)
          node [left = 2ex, midway, white, font = \bfseries \small]
           {\inteval{100*\insertpagenumber/\presentationendpages}\%} -- cycle;
       \else
-        \filldraw [structure!60]
+        \filldraw [westlake@medium]
           (current page.north) --++ (0,-4ex) [rounded corners = 1ex] --++
           (\fpeval{\insertpagenumber/\presentationendpages/2}\paperwidth,0)
           [rounded corners = 0pt] --++ (4ex,4ex)

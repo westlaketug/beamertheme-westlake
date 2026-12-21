@@ -36,17 +36,22 @@ name the files as `westlakethesis` names them.
 
 | element | beamercolor or colour | value |
 |---|---|---|
-| text, titles, links, blocks, palette | `structure` (from `westlake`) | `themeHTML`, default `00498F` |
-| headline progress bar, section-page rule | `structure!60` / `structure!20` | tints of the structure colour |
-| percentage on the bar / beside it | `white` / `structure` | on the tint and on paper |
-| poster footline title | `title in head/foot` foreground, with its `\insertshorttitle` hyperlink disabled | `white` on `structure!60` |
-| `\alert` and alerted blocks | `alerted text` | Beamer's red |
+| text, titles, links | `structure` (from `westlake`) | `themeHTML`, default `00498F` |
+| four accent levels | `westlake@light`, `@title`, `@medium`, `@strong` | `tint.light`–`tint.strong`; defaults 10, 20, 50, 90, all mixed with white |
+| block title / block body | `westlake@title` with native title fg / `westlake@light` with black text | title text is native `structure`, `alerted text.fg` or `example text.fg`; no black mix |
+| footline palette | primary title + black, secondary medium + white, tertiary strong + white | opaque |
+| headline progress bar, section-page rule | medium with a white percentage label / title-to-strong | keeps the 50 % bar distinct from the 90 % header/footline |
+| poster footline title | `title in head/foot` foreground, with its `\insertshorttitle` hyperlink disabled | white on `westlake@medium` |
+| `\alert` and alerted blocks | `alerted text` | Beamer's red, native in alerted title text |
 | `westlakeaccent` | defined only | `accentHTML`, default `F18B1C`, for the document's own use |
 
-Every drawing is expressed with `structure`, never with `westlake`: the `themeHTML` value becomes
-`westlake`, and `\usecolortheme[named = westlake]{structure}` is the single bridge between the two
-names.  The accent is deliberately *not* drawn with — an orange progress bar was tried and rejected
-because the percentage label lost its contrast against it.
+Every drawing is expressed with `structure` (or the `westlake@…` tints derived from `westlake`), never
+with `westlake` directly in a shape.  The accent is deliberately *not* drawn with — an orange progress
+bar was tried and rejected because the percentage label lost its contrast against it.  The tints are
+opaque and all percentages belong to one group (`10, 20, 50, 90`): block bodies stay at 10,
+block titles stay pale at 20, and title text stays native `structure`, alerted or example colour
+rather than turning white or being mixed with black.  Background artwork retains its own `*.op`
+opacity keys (0.1, 0.2, 0.4); those are not tint levels.
 
 ## Conventions
 
@@ -65,6 +70,14 @@ because the percentage label lost its contrast against it.
   `\insertshorttitle` in `\hyperlinkpresentationend`; the poster's coloured links would paint it
   `structure` blue on the tinted title box, so the footline disables that internal hyperlink
   locally.
+- **Tint definitions use `westlake`, not `structure`.**  At package load `structure` is still
+  Beamer's default blue (the alias is synced later), and `structure.fg` is not an xcolor colour
+  there.  The `\colorlet{westlake@…}` lines therefore mix `westlake`; the rest of the theme uses the
+  `westlake@…` names.
+- **One numeric group, no second opacity.**  Percentages are 10/20/50/90 throughout and are
+  mixed with white only; never mix black into a tint or block-title foreground.  Block fills
+  carry no additional `\pgfsetfillopacity`, and the progress bar is 50 with a white label so it does
+  not merge with the 80 header/footline dark.
 - **Changelog tags.**  `changelog_tags` in `build.lua` maps each version to its date tag, because the
   release workflow tags by date while a changelog heading names a version.
 
@@ -77,5 +90,7 @@ l3build changelog               # regenerate CHANGELOG.md
 ```
 
 The pass criterion is three `Output written` lines, no `^! ` error and no `libxpdf` message, then the
-colour check performed on the produced PDFs: `00498F` for the structure and `#6692BC` (= `00498F!60`)
-for the bar, with no `F18B1C` at all — the accent is defined, not drawn.
+colour check performed on the produced PDFs: `00498F` for the structure and its four opaque levels
+(`0.9 0.92862 0.95609`, `0.8 0.85725 0.91216`, `0.5 0.64313 0.7804`, `0.1 0.35764 0.60469`),
+native alerted/example title text (`1 0 0`, `0 0.5 0`) and their block colours, no block-fill
+transparency, and no `F18B1C` at all — the accent is defined, not drawn.
