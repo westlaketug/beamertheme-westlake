@@ -53,8 +53,8 @@ Overview
 To load this theme under the `beamer` class, write the lines
 
     \usetheme[themeHTML = 00498F,
-              tint.light  = 10, tint.title  = 20,
-              tint.medium = 50, tint.strong = 90,
+              tint.title = 20, tint.body   = 10,
+              tint.light = 30, tint.medium = 60, tint.strong = 90,
               logobg = <file>, logobg.op = <fp>, lbadge = <file>,
               mainbg = <file>, mainbg.op = <fp>, rbadge = <file>,
               basebg = <file>, basebg.op = <fp>]{westlake}
@@ -68,9 +68,9 @@ on top of `beamerposter` to get the poster layout, with the two logos of its
 title page.  A logo that is not given gives its space to the title.  The color
 is written as the six hexadecimal digits of the HTML notation, and the default
 is the Exploration Blue of the university visual identity, so the theme draws
-everything with `structure`.  The four `tint.*` keys set the levels of that
-colour (10, 20, 50 and 90 percent); block bodies, block titles, the footline,
-rules and bars use them.  The `accentHTML` key defines the Knowledge Orange
+everything with `structure`.  The five `tint.*` keys set the levels of that
+colour (10, 20, 30, 60 and 90 percent); block bodies, block titles, the
+footline, rules and bars use them.  The `accentHTML` key defines the Knowledge Orange
 as `westlakeaccent` for the document's own highlighting; the theme itself does
 not use it.
 
@@ -241,19 +241,20 @@ The Current Maintainer of this work is **Mingyu Xia**.
 % \cs{labelwidth} again at the start of the document, when the poster font is
 % already selected; the label keeps its \cs{labelsep} before the text.
 %
-% The colours and contrast.  Every accent-tinted surface uses one of four
-% levels of |structure|, configured by |tint.light| (default 10),
-% |tint.title| (20), |tint.medium| (50) and |tint.strong| (90); each mixes
-% that percentage of the accent with the white paper.  The block bodies use
-% the 10\% light level with black body text, and the block titles use the
-% 20\% title level with the native structure, alerted or example foreground
-% colour.  The section rule runs from the 20\% track to the 90\% active
-% level, and the progress bar uses 50\% with a white percentage label.  The
-% footline moves from 20\% with black text through 50\% with white text to
-% 90\% with white text; the title-page shapes use the 50\% and 90\% levels.
-% The |logobg.op|, |mainbg.op| and |basebg.op| keys are separate: they set
-% the opacity of decorative artwork, in the same decimal family (0.1, 0.2
-% and 0.4), not of an accent tint.
+% The colours and contrast.  Every accent-tinted surface uses one of five
+% levels of |structure|, configured by |tint.body| (default 10),
+% |tint.title| (20), |tint.light| (30), |tint.medium| (60) and
+% |tint.strong| (90); each mixes that percentage of the accent with the
+% white paper.  The block bodies use the 10\% body level with black body
+% text, and the block titles use the 20\% title level with the native
+% structure, alerted or example foreground colour.  The section rule runs
+% from the 20\% title track to the 90\% strong active level, and the
+% progress bar uses 60\% medium with a white percentage label.  The
+% footline moves from 30\% light with black text through 60\% medium with
+% white text to 90\% strong with white text; the title-page shapes use the
+% 60\% and 90\% levels.  The |logobg.op|, |mainbg.op| and |basebg.op| keys
+% are separate: they set the opacity of decorative artwork, in the same
+% decimal family (0.1, 0.2 and 0.4), not of an accent tint.
 %
 % The two colors are written as the six hexadecimal digits of the HTML
 % notation, so |themeHTML = 00498F| is one value without a comma: the option
@@ -310,22 +311,25 @@ The Current Maintainer of this work is **Mingyu Xia**.
 \DeclareOptionBeamer{mainbg.op}  {\gdef \westlake@mainbg@op  {#1}}
 \DeclareOptionBeamer{basebg}     {\gdef \westlake@basebg     {#1}}
 \DeclareOptionBeamer{basebg.op}  {\gdef \westlake@basebg@op  {#1}}
-\DeclareOptionBeamer{tint.light} {\gdef \westlake@tint@light {#1}}
+\DeclareOptionBeamer{tint.body}  {\gdef \westlake@tint@body  {#1}}
 \DeclareOptionBeamer{tint.title} {\gdef \westlake@tint@title {#1}}
+\DeclareOptionBeamer{tint.light} {\gdef \westlake@tint@light {#1}}
 \DeclareOptionBeamer{tint.medium}{\gdef \westlake@tint@medium{#1}}
 \DeclareOptionBeamer{tint.strong}{\gdef \westlake@tint@strong{#1}}
 \ExecuteOptionsBeamer{themeHTML = 00498F, accentHTML = F18B1C,
                       logobg.op = .1, mainbg.op = .2, basebg.op = .4,
-                      tint.light  = 10, tint.title  = 20,
-                      tint.medium = 50, tint.strong = 90}
+                      tint.light  = 30, tint.title = 20,
+                      tint.medium = 60, tint.body  = 10,
+                      tint.strong = 90}
 \ProcessOptionsBeamer
 %    \end{macrocode}
 % Configure the theme color and the inner theme.  The poster adds the
 % \pkg{tcolorbox} inner theme and colours the links.
 %    \begin{macrocode}
 \usecolortheme[named = westlake]{structure}
-\colorlet{westlake@light} {westlake!\westlake@tint@light!white}
 \colorlet{westlake@title} {westlake!\westlake@tint@title!white}
+\colorlet{westlake@body}  {westlake!\westlake@tint@body!white}
+\colorlet{westlake@light} {westlake!\westlake@tint@light!white}
 \colorlet{westlake@medium}{westlake!\westlake@tint@medium!white}
 \colorlet{westlake@strong}{westlake!\westlake@tint@strong!white}
 \ifwestlake@poster
@@ -568,15 +572,15 @@ The Current Maintainer of this work is **Mingyu Xia**.
    bg = example text.fg!\westlake@tint@title!bg}
 \setbeamercolor{block body}{%
   parent = normal text,
-  bg  = westlake@light
+  bg  = westlake@body
 }
 \setbeamercolor{block body alerted}{%
   parent = normal text,
-  bg  = alerted text.fg!\westlake@tint@light!bg
+  bg  = alerted text.fg!\westlake@tint@body!bg
 }
 \setbeamercolor{block body example}{%
   parent = normal text,
-  bg  = example text.fg!\westlake@tint@light!bg
+  bg  = example text.fg!\westlake@tint@body!bg
 }
 %    \end{macrocode}
 % The block surfaces are opaque, so the presentation and the poster show
@@ -602,7 +606,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
 \setbeamertemplate{navigation symbols}{}
 \setbeamercolor{title}{parent = author in head/foot}
 \setbeamercolor*{palette primary}
-  {use = structure, fg = black, bg = westlake@title}
+  {use = structure, fg = black, bg = westlake@light}
 \setbeamercolor*{palette secondary}
   {use = structure, fg = white, bg = westlake@medium}
 \setbeamercolor*{palette tertiary}

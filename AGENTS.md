@@ -48,19 +48,19 @@ downloaded changelog extractor.
   `westlake`, and `\usecolortheme[named = westlake]{structure}` is the one place the two names meet:
   every drawing in the theme is expressed with `structure` (or its tint scale), not with `westlake`.
   `accentHTML` (default `F18B1C`, Knowledge Orange) only defines `westlakeaccent` for the author's
-  own highlighting.  The four tint keys (`tint.light = 10`, `tint.title = 20`,
-  `tint.medium = 50`, `tint.strong = 90`) produce four opaque mixes of the
-  accent with white paper: `westlake@light`, `@title`, `@medium` and `@strong`.
-  Block bodies use `light` and block titles `title`; title text keeps its native
-  `structure`, `alerted text.fg` or `example text.fg` foreground.  The section
-  rule runs `title` to `strong`, the progress bar is `medium` with a white
-  label, and the footline is `title` (black), `medium` (white) and `strong`
-  (white).  The `*.op` values 0.1, 0.2 and 0.4 belong to the background artwork
-  and are not tints.
-- **All tint percentages come from one group: 10, 20, 50, 90.**  Do not reintroduce 30, 40, 60, 80,
-  0.5 or block-fill opacity 0.8: no block has a second transparency factor.  Percentages are mixed
-  toward white only; do not mix black into a tint or a block title foreground (native `structure`,
-  `alerted text.fg` and `example text.fg` are used for title text).
+  own highlighting.  The five tint keys (`tint.body = 10`, `tint.title = 20`,
+  `tint.light = 30`, `tint.medium = 60`, `tint.strong = 90`) produce five opaque
+  mixes of the accent with white paper: `westlake@body`, `@title`, `@light`,
+  `@medium` and `@strong`.  Block bodies use `body` and block titles `title`;
+  title text keeps its native `structure`, `alerted text.fg` or `example text.fg`
+  foreground.  The section rule runs `title` to `strong`, the progress bar is
+  `medium` with a white label, and the footline is `light` (black), `medium`
+  (white) and `strong` (white).  The `*.op` values 0.1, 0.2 and 0.4 belong to the
+  background artwork and are not tints.
+- **All tint percentages come from one group: 10, 20, 30, 60, 90.**  Do not
+  reintroduce 40, 50, 80, 0.5 or block-fill opacity 0.8: no block has a second transparency factor.
+  Percentages are mixed toward white only; do not mix black into a tint or a block title foreground
+  (native `structure`, `alerted text.fg` and `example text.fg` are used for title text).
 - **The tints must be defined from `westlake`, not from `structure`.**  At package load
   `\colorlet{...}{structure!20!white}` still sees Beamer's default blue because the `structure`
   alias is synced later; `structure.fg` is not an xcolor colour there either.  Use `westlake` in the
@@ -106,10 +106,11 @@ TEXMFHOME=<tree> l3build ctan         # build against artwork of one's choosing
 `l3build ctan` must end with `Output written` for `beamertheme-westlake-demo.pdf`,
 `beamertheme-westlake-poster-demo.pdf` and `beamertheme-westlake.pdf`, with no `^! ` line and no
 `libxpdf` message in the output.  The colour criterion is measured on the built PDFs, not assumed:
-decode their content streams and expect `00498F` for the structure and the four opaque levels:
-`0.9 0.92862 0.95609` (10), `0.8 0.85725 0.91216` (20), `0.5 0.64313 0.7804` (50) and
-`0.1 0.35764 0.60469` (90); native `1 0 0` alerted and `0 0.5 0` example title text with their
-`1 0.8 0.8` / `0.8 0.9 0.8` title bands and `1 0.9 0.9` / `0.9 0.95 0.9` bodies; no `0.8`
+decode their content streams and expect `00498F` for the structure and the five opaque levels:
+`0.9 0.92862 0.95609` (10 body), `0.8 0.85725 0.91216` (20 title),
+`0.7 0.78587 0.86824` (30 light), `0.4 0.57176 0.73647` (60 medium) and
+`0.1 0.35764 0.60469` (90 strong); native `1 0 0` alerted and `0 0.5 0` example title text with
+their `1 0.8 0.8` / `0.8 0.9 0.8` title bands and `1 0.9 0.9` / `0.9 0.95 0.9` bodies; no `0.8`
 block-fill opacity; and no `F18B1C` at all — the accent is defined, never drawn.
 
 ## CI

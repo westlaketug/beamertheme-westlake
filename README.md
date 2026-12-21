@@ -16,8 +16,8 @@ Overview
 To load this theme under the `beamer` class, write the lines
 
     \usetheme[themeHTML = 00498F,
-              tint.light  = 10, tint.title  = 20,
-              tint.medium = 50, tint.strong = 90,
+              tint.title = 20, tint.body   = 10,
+              tint.light = 30, tint.medium = 60, tint.strong = 90,
               logobg = <file>, logobg.op = <fp>, lbadge = <file>,
               mainbg = <file>, mainbg.op = <fp>, rbadge = <file>,
               basebg = <file>, basebg.op = <fp>]{westlake}
@@ -31,9 +31,9 @@ on top of `beamerposter` to get the poster layout, with the two logos of its
 title page.  A logo that is not given gives its space to the title.  The color
 is written as the six hexadecimal digits of the HTML notation, and the default
 is the Exploration Blue of the university visual identity, so the theme draws
-everything with `structure`.  The four `tint.*` keys set the levels of that
-colour (10, 20, 50 and 90 percent); block bodies, block titles, the footline,
-rules and bars use them.  The `accentHTML` key defines the Knowledge Orange
+everything with `structure`.  The five `tint.*` keys set the levels of that
+colour (10, 20, 30, 60 and 90 percent); block bodies, block titles, the
+footline, rules and bars use them.  The `accentHTML` key defines the Knowledge Orange
 as `westlakeaccent` for the document's own highlighting; the theme itself does
 not use it.
 
